@@ -1,0 +1,39 @@
+stages:
+  - lint
+  - test
+
+variables:
+  UV_VERSION: "0.5"
+  UV_CACHE_DIR: "$CI_PROJECT_DIR/.uv-cache"
+
+cache:
+  paths:
+    - .uv-cache/
+
+.uv-base:
+  before_script:
+    - pip install --quiet uv==${UV_VERSION}
+    - uv sync --all-extras --dev
+
+lint:
+  stage: lint
+  image: python:3.12-slim
+  extends: .uv-base
+  script:
+    - uv run ruff check .
+    - uv run ruff format --check .
+    - uv run mypy src/
+
+test:py312:
+  stage: test
+  image: python:3.12-slim
+  extends: .uv-base
+  script:
+    - uv run pytest -m "not slow"
+
+test:py313:
+  stage: test
+  image: python:3.13-slim
+  extends: .uv-base
+  script:
+    - uv run pytest -m "not slow"

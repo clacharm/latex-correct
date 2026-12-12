@@ -1,0 +1,1250 @@
+\chapter{Qu'est-ce qu'une transmission radio ?}
+\label{ch:t1-transmission-radio}
+
+\section*{Introduction}
+
+Le mot « radio » désigne dans la langue courante un appareil et une
+culture : le poste familial des années cinquante, l'autoradio, le
+journal de huit heures, la pratique des radioamateurs. Il désigne aussi,
+en technique, un ensemble de procédés qui transportent un message à
+distance sans liaison filaire. Les deux sens cohabitent et se
+recouvrent, ce qui rend parfois la discussion confuse. Le présent
+chapitre fixe ce que le livre appellera désormais une \emph{transmission
+radio}, distingue ce concept de notions voisines avec lesquelles il est
+parfois confondu, et présente la chaîne complète qui relie une source
+d'information à sa destination par voie hertzienne.
+
+Ce premier chapitre a trois objectifs. D'abord, il introduit le
+vocabulaire stable du livre : signal, message, porteuse, canal, bande
+passante. Sans ce vocabulaire, les chapitres suivants deviendraient vite
+illisibles. Ensuite, il pose la chaîne de communication complète, vue
+comme une succession d'étages aux rôles bien distincts. Cette chaîne
+sera le squelette sur lequel se greffent toutes les architectures
+étudiées dans les parties III et V. Enfin, il situe les grandes familles
+d'applications de la radio et en tire quelques ordres de grandeur, pour
+donner au lecteur une carte mentale qu'il pourra raffiner par la suite.
+
+Aucun prérequis mathématique n'est nécessaire à la lecture de ce
+chapitre. La culture générale d'un étudiant en première année d'études
+scientifiques suffit. Les notions qui demanderont plus d'outillage,
+comme la transformée de Fourier ou les équations de Maxwell, seront
+introduites au chapitre suivant et au chapitre~\ref{ch:t1-em}. Ce
+chapitre privilégie les images, les analogies soigneusement bornées et
+un vocabulaire précis.
+
+La progression suit un ordre délibérément concret. On part du constat
+que la radio transporte de l'information et non de l'énergie, on en tire
+les conséquences, on installe la chaîne de communication comme squelette
+partagé par tous les systèmes, on introduit le vocabulaire de base en
+distinguant bien les notions qui portent des noms proches et n'ont pas
+la même signification. On contraste ensuite la radio avec la
+transmission filaire pour faire ressortir la spécificité du canal
+hertzien. On passe en revue les grandes familles d'applications et leurs
+ordres de grandeur. On brosse brièvement l'histoire de la radio pour
+situer les choix techniques à venir. On termine par un exemple filé, le
+récepteur AM de radiodiffusion, qui met en place tout le vocabulaire
+dans un cas concret.
+
+\section{Transporter de l'information, pas de l'énergie}
+\label{sec:t1-transport-information}
+
+Une transmission radio transporte de l'\emph{information} et non de
+l'énergie, même si elle nécessite de l'énergie pour le faire. Cette
+distinction, qui peut sembler académique, est en réalité fondamentale.
+Elle explique pourquoi la radio occupe une place si centrale dans les
+télécommunications modernes, et elle éclaire tous les dimensionnements
+futurs.
+
+\subsection{Deux exemples opposés}
+
+Lorsque l'on branche un appareil électrique sur le réseau domestique, on
+transporte de l'énergie. Le courant alternatif du réseau a pour rôle de
+fournir une puissance électrique à l'appareil. La forme du signal --- une
+sinusoïde à 50~hertz en Europe --- n'est pas porteuse de contenu. Elle
+obéit à une exigence de réseau, mais elle ne transmet rien
+d'informatif. Si l'on remplace le réseau par une batterie, le service
+rendu est le même : l'appareil fonctionne. Le réseau et la batterie
+peuvent se substituer sans trahir le service rendu.
+
+Lorsque l'on écoute une station de radiodiffusion, la situation est
+radicalement différente. Le signal hertzien que l'antenne du récepteur
+intercepte porte quelques fractions de microwatt, parfois moins. Cette
+puissance est minuscule : elle ne suffirait pas à éclairer une diode
+électroluminescente. L'appareil ne récupère pas l'énergie de l'onde pour
+alimenter son haut-parleur, mais l'information qu'elle porte. Le
+haut-parleur est alimenté par la batterie ou le secteur de l'appareil,
+et c'est l'information recueillie qui commande la sortie audio.
+
+\begin{pointcle}
+Une transmission radio ne transporte pas de l'énergie utile, elle
+transporte de l'information. L'énergie rayonnée par l'émetteur n'a
+qu'un seul rôle : permettre à l'information de surnager au-dessus du
+bruit du canal.
+\end{pointcle}
+
+\subsection{Conséquences pratiques}
+
+Cette distinction a des conséquences très concrètes. La première est que
+la puissance nécessaire à une transmission réussie ne dépend pas du
+« poids » de l'information transmise, mais de sa sensibilité à l'erreur
+et de la qualité du canal. Un message audio haute fidélité demande
+davantage de bande et de puissance qu'un bulletin météorologique codé en
+morse, non pas parce que le premier est plus important, mais parce qu'il
+est plus exigeant sur le plan du rapport signal sur bruit et de la bande
+occupée. La seconde conséquence est qu'une chaîne radio bien conçue ne
+cherche pas à maximiser l'énergie transférée, mais à maximiser le taux
+auquel de l'information peut être récupérée de manière fiable.
+
+La théorie de l'information, que le tome~2 présentera au chapitre~2,
+formalise cette idée et lui donne une limite absolue --- la capacité de
+Shannon. On peut déjà retenir, sans formalisme, qu'un canal bruité
+possède une capacité maximale en bits par seconde, au-delà de laquelle
+aucune ingéniosité ne permet plus d'augmenter le débit fiable. La radio
+analogique n'a pas attendu cette formalisation pour fonctionner, mais
+elle en subit déjà les conséquences. Un récepteur AM confronté à un
+rapport signal sur bruit trop faible ne produit plus de son
+intelligible, seulement du souffle ; un démodulateur FM placé sous le
+« seuil FM » laisse brutalement échapper un bruit impulsionnel
+caractéristique ; une liaison radioamateur HF s'évanouit dans le
+\anglais{fading} quand le canal devient défavorable.
+
+\begin{exemple}
+L'émetteur d'une station FM broadcast typique rayonne 10~kW vers une
+antenne omnidirectionnelle. À 30~km, un récepteur ordinaire capte moins
+d'un microwatt sur son entrée d'antenne. Entre les deux, l'atmosphère,
+le sol, les obstacles ont dissipé plus de 99,9999~\% de la puissance
+émise. Le récepteur ne restitue pourtant pas une musique au millionième
+de son niveau d'origine : il produit un son de niveau normal. Ce qui a
+survécu au trajet, ce n'est pas la puissance, c'est la structure du
+signal --- sa modulation.
+\end{exemple}
+
+\subsection{Une comparaison chiffrée}
+
+Pour rendre tangible l'écart entre puissance émise et puissance utile
+pour l'audition, on peut comparer les ordres de grandeur impliqués dans
+une réception AM de radiodiffusion.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Grandeur} & \textbf{Ordre de grandeur typique} \\
+\midrule
+Puissance émise (émetteur AM régional) & 100~kW~$= +80$~dBm \\
+Puissance captée par l'antenne (50~km) & 10~nW~$= -50$~dBm \\
+Puissance restituée au haut-parleur & 100~mW~$= +20$~dBm \\
+Puissance prélevée au secteur & 5~W~$= +37$~dBm \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On lit que la puissance captée (10~nW) est $10^{10}$ fois plus faible
+que la puissance émise. On lit aussi que la puissance restituée au
+haut-parleur (100~mW) est $10^7$ fois plus grande que la puissance
+captée. L'amplification entre l'antenne et le haut-parleur rend la chose
+possible, et la source d'énergie qui nourrit cette amplification est
+locale : le secteur ou la pile. La radio a donc transporté
+l'\emph{information}, l'alimentation locale a fourni l'énergie nécessaire
+à sa restitution.
+
+\subsection{Pourquoi l'efficacité énergétique n'est pas le critère}
+
+Un observateur naïf pourrait qualifier la radio d'« extrêmement
+inefficace » sur le plan énergétique : moins d'un milliardième de la
+puissance émise arrive au récepteur cible. Cette mesure est pourtant
+trompeuse. La radiodiffusion d'une station AM ne cible pas un récepteur,
+mais des millions. À chaque récepteur suffit une infime fraction ; ce
+qui « semble gaspillé » est en réalité réparti entre un nombre immense
+d'auditeurs. Pour une téléphonie point à point, le bilan change : la
+puissance émise n'arrose plus une foule mais une cible unique, et la
+question du rendement se pose avec plus de mordant. Les architectures
+radio spécifiques (antennes directives, \anglais{beamforming}
+numérique) répondent précisément à ce besoin.
+
+\begin{historique}
+Le premier pas de la radio a précisément consisté à prouver qu'un
+« transfert d'information sans fil » était possible. L'expérience de
+Hertz en 1887-1888 montre qu'un émetteur à étincelles commande
+l'étincelle d'un résonateur placé à plusieurs mètres. La puissance
+transmise est dérisoire. Mais la \emph{corrélation} entre les deux
+étincelles est parfaite. C'est cela qui compte : la causalité, pas la
+puissance.
+\end{historique}
+
+\section{La chaîne de communication complète}
+\label{sec:t1-chaine-communication}
+
+Une transmission radio est toujours structurée comme une chaîne
+d'étages en succession. Cette chaîne est si universelle qu'elle vaut la
+peine d'être posée dès le départ. Les chapitres suivants en présenteront
+plusieurs variantes, mais le squelette ne changera pas.
+
+\subsection{Le squelette universel}
+
+La chaîne se lit de gauche à droite, de la source à la destination. Elle
+comporte six étages essentiels, dont chacun joue un rôle distinct.
+
+La \motcle{source} produit le message : une voix captée par un
+microphone, un signal vocal issu d'un enregistrement, des données
+binaires issues d'un ordinateur, l'enveloppe d'un signal vidéo. La
+source est extérieure au livre : on ne s'intéresse pas à la manière
+dont un microphone capte la voix, mais à ce qu'on en fait ensuite.
+
+Le \motcle{codage de source} adapte le message à la transmission. Ce
+codage peut être une simple mise en forme électrique, ou une
+compression. En radio analogique, il reste souvent élémentaire :
+filtrage passe-bas pour limiter la bande occupée, préaccentuation pour
+contrer le bruit en haute fréquence de modulation. En radio numérique,
+il inclut la compression et le codage correcteur d'erreurs, dont on
+parlera au tome~2.
+
+La \motcle{modulation} inscrit le message dans une porteuse de haute
+fréquence. Sans cette étape, le message ne serait pas transmissible par
+voie hertzienne pour la simple raison qu'une antenne efficace doit avoir
+des dimensions comparables à la longueur d'onde. Un message vocal de
+quelques kilohertz, rayonné directement, exigerait une antenne de
+plusieurs dizaines de kilomètres. La modulation résout ce problème en
+translatant l'information en fréquence. Elle produit un signal appelé
+\motcle{signal modulé} ou \emph{signal de bande passante}.
+
+L'\motcle{émission} amplifie le signal modulé à la puissance nécessaire
+et l'applique à une \motcle{antenne} qui convertit le courant
+électrique en onde électromagnétique rayonnée dans l'espace libre.
+
+Le \motcle{canal radio} est l'espace entre l'antenne d'émission et
+l'antenne de réception. Il n'est jamais idéal : il atténue, il bruite,
+il introduit des multi-trajets, des évanouissements, un effet Doppler.
+Le chapitre~\ref{ch:t1-canal} le décrit en détail.
+
+La \motcle{réception} rassemble ce qui suit l'antenne de réception : un
+amplificateur à faible bruit (\sigle{LNA}), un ou plusieurs étages de
+mélange et de filtrage, un étage de démodulation qui extrait
+l'information de la porteuse, puis une restitution au
+\motcle{destinataire}. Les architectures de réception --- TRF,
+superhétérodyne, conversion directe, \emph{low-IF}, radio logicielle ---
+sont autant de manières d'organiser ces fonctions. On les étudiera aux
+chapitres~\ref{ch:t1-superhet} et~\ref{ch:t1-conv-directe}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      >=Latex, node distance=1.3cm,
+      block/.style={draw, rounded corners, fill=colClair, minimum width=2cm,
+        minimum height=0.9cm, font=\small, align=center},
+      arr/.style={->, thick, color=colMoyen},
+    ]
+    \node[block] (src) {Source};
+    \node[block, right=of src] (cod) {Codage\\[-2pt]de source};
+    \node[block, right=of cod] (mod) {Modulation};
+    \node[block, right=of mod] (emi) {Émission\\[-2pt](PA, antenne)};
+    \node[block, right=of emi, fill=colGrisClair] (can) {Canal\\[-2pt]radio};
+    \node[block, below=1.2cm of can, fill=colClair] (rec) {Réception\\[-2pt](LNA, FI)};
+    \node[block, left=of rec] (dem) {Démodulation};
+    \node[block, left=of dem] (dec) {Décodage\\[-2pt]de source};
+    \node[block, left=of dec] (dst) {Destination};
+    \draw[arr] (src) -- (cod);
+    \draw[arr] (cod) -- (mod);
+    \draw[arr] (mod) -- (emi);
+    \draw[arr] (emi) -- (can);
+    \draw[arr] (can) -- (rec);
+    \draw[arr] (rec) -- (dem);
+    \draw[arr] (dem) -- (dec);
+    \draw[arr] (dec) -- (dst);
+  \end{tikzpicture}
+  \caption{Chaîne de communication radio complète. Les étages bleu clair
+    sont électroniques et localisés dans les équipements d'émission et
+    de réception ; l'étage gris représente le canal radio, partie du
+    monde physique que la chaîne n'a pas le droit d'ignorer.}
+  \label{fig:t1-chaine-complete}
+\end{figure}
+
+La figure~\ref{fig:t1-chaine-complete} donne ce squelette. Elle est
+volontairement minimale : beaucoup d'étages réels (filtres,
+amplificateurs intermédiaires, \sigle{AGC}) sont absorbés dans les blocs
+« Émission » et « Réception ». Les chapitres suivants feront éclater
+ces deux blocs en leurs composantes réelles.
+
+\subsection{La symétrie émission / réception}
+
+La chaîne possède une symétrie forte : la partie émission annule étape
+par étape ce que fera la partie réception. Le codage de source est
+défait par le décodage de source, la modulation est défaite par la
+démodulation, la montée en fréquence est défaite par la descente. Cette
+symétrie n'est pas ornementale : elle est la conséquence du fait que le
+canal radio est un simple milieu de propagation qui, dans un monde
+idéal, ne ferait rien de plus que décaler le signal dans le temps et
+l'atténuer.
+
+Dans le monde réel, le canal fait plus. Il bruite, il multi-trajete, il
+disperse. Le rôle de la réception est alors double : défaire ce que
+l'émission a fait (démoduler, descendre en fréquence) et compenser ce
+que le canal a fait (filtrer, égaliser, syntoniser). Cette double
+fonction est la raison pour laquelle les architectures de réception
+sont toujours plus complexes que les architectures d'émission. Un
+émetteur sait exactement ce qu'il produit ; un récepteur doit
+reconstruire ce qu'il ne connaît pas exactement.
+
+\subsection{Rôles transverses : synchronisation et contrôle}
+
+À côté des étages directement visibles dans le schéma, la chaîne radio
+comporte des fonctions transverses que l'on représenterait mal avec des
+flèches en série.
+
+La \motcle{synchronisation} garantit que le récepteur lit les symboles
+au bon instant et à la bonne fréquence. Elle est presque invisible en
+radio analogique (l'AGC et la boucle de démodulation FM intègrent une
+partie de la synchronisation implicitement), mais elle devient critique
+en numérique, où un décalage d'horloge de quelques parties par million
+rendrait illisible un signal modulé.
+
+Le \motcle{contrôle automatique} ajuste des paramètres de la chaîne en
+temps réel : gain des étages amplificateurs (AGC), fréquence de
+l'oscillateur local (AFC), boucles de suivi de porteuse (PLL). Ces
+boucles ont pour rôle de compenser des dérives lentes : variation du
+niveau du signal reçu, dérive thermique des oscillateurs, effet Doppler
+lorsqu'un émetteur est mobile.
+
+Enfin, la \motcle{gestion de l'alimentation} et du bruit interne du
+récepteur joue un rôle transversal. Un récepteur radio ne produit un
+signal exploitable que si son propre bruit est assez faible pour
+laisser voir le signal reçu.
+
+\subsection{Chaînes bidirectionnelles et \emph{full-duplex}}
+
+La chaîne simple de la figure~\ref{fig:t1-chaine-complete} décrit une
+transmission unidirectionnelle. Pour une communication bidirectionnelle
+--- téléphonie, radioamateur, liaison mobile --- il faut une chaîne
+d'émission et une chaîne de réception pour chaque interlocuteur. Deux
+régimes de fonctionnement existent.
+
+Le \motcle{half-duplex} fait émettre et recevoir à tour de rôle, sur la
+même fréquence. Les talkie-walkie marchent ainsi : on tient enfoncé le
+« PTT », on parle, on relâche, on écoute. C'est simple mais peu
+confortable pour une conversation rapide.
+
+Le \motcle{full-duplex} permet d'émettre et de recevoir simultanément,
+sur deux fréquences différentes. La téléphonie cellulaire est
+full-duplex. Le coût est une bande deux fois plus large et des filtres
+ou duplexeurs plus complexes.
+
+\begin{aretenir}
+\begin{itemize}
+  \item Une chaîne radio relie toujours une source à une destination par
+    six à sept étages ordonnés : source, codage, modulation, émission,
+    canal, réception, démodulation, destination.
+  \item Le canal radio est la seule partie que le concepteur ne contrôle
+    pas. Les deux côtés (émetteur et récepteur) doivent y survivre.
+  \item La symétrie émission / réception est un bon guide pédagogique,
+    mais la réception doit aussi compenser le canal, ce qui rend les
+    architectures de réception intrinsèquement plus complexes.
+  \item Des fonctions transverses (synchronisation, AGC, alimentation)
+    se superposent à la chaîne « série » sans y apparaître directement.
+\end{itemize}
+\end{aretenir}
+
+\section{Vocabulaire de base}
+\label{sec:t1-vocabulaire-base}
+
+Plusieurs termes reviennent sans cesse dans la suite du livre. Les
+définir ici, même sommairement, évite des quiproquos. Ces définitions
+seront étendues et raffinées au fil des chapitres. Celles qui demandent
+un appareil mathématique seront reprises au chapitre~\ref{ch:t1-outils-math}.
+
+\subsection{Signal, message, porteuse}
+
+Un \motcle{signal} est une grandeur physique qui varie au cours du
+temps et qui peut transporter de l'information. En pratique, dans un
+livre de radio, un signal est presque toujours une tension électrique
+ou un courant, même si la grandeur d'origine (un son, une image, une
+température) est d'une autre nature. Un signal peut être continu ou
+discontinu, périodique ou apériodique, déterministe ou aléatoire.
+
+Un \motcle{message} est le contenu informatif qu'un signal transporte.
+La distinction entre signal et message importe. Un même message (la
+phrase « bonjour ») peut être transporté par plusieurs signaux (une
+voix, un texte, un code morse, une trame numérique). Inversement, un
+même signal peut, selon son codage et son interprétation, transporter
+des messages différents. En radio analogique, le message est souvent
+confondu avec le signal en bande de base, parce que la relation entre
+les deux est directe ; en radio numérique, la distinction deviendra
+plus visible.
+
+Une \motcle{porteuse} est un signal de haute fréquence, en général une
+sinusoïde, dont on modifie un paramètre (amplitude, fréquence, phase)
+en fonction du message à transmettre. La porteuse sert de véhicule.
+Elle est choisie en fonction de la bande radio disponible, des
+caractéristiques du canal, des contraintes réglementaires. Une porteuse
+de 100~MHz convient pour la radiodiffusion FM grand public ; une
+porteuse de 14~MHz est typique des liaisons radioamateur HF en BLU ;
+une porteuse de 2,4~GHz est caractéristique du Wi-Fi et du Bluetooth.
+
+\begin{definition}{Porteuse et modulation}
+La \motcle{porteuse} est un signal de référence à haute fréquence. La
+\motcle{modulation} est l'opération qui modifie, au rythme du message,
+un ou plusieurs paramètres de cette porteuse. Le \motcle{signal modulé}
+est le produit de cette opération.
+\end{definition}
+
+On doit distinguer la \emph{porteuse} d'un autre terme qui lui
+ressemble : l'\motcle{oscillateur local}. La porteuse est le signal de
+référence du côté émetteur, qui sera modulé. L'oscillateur local, lui,
+est un signal de référence du côté récepteur, qui sert au mélange pour
+descendre le signal reçu en fréquence intermédiaire. Les deux signaux
+sont produits par des oscillateurs, mais ils n'ont pas le même rôle.
+Confondre les deux est une erreur fréquente des débutants.
+
+\begin{erreurclassique}
+« La fréquence de la porteuse » est la fréquence de l'émetteur. La
+« fréquence de l'oscillateur local » est celle de l'oscillateur du
+récepteur. Ces deux fréquences sont différentes dans un récepteur
+superhétérodyne, et leur différence (ou leur somme) est la fréquence
+intermédiaire. Le chapitre~\ref{ch:t1-superhet} y reviendra en détail.
+\end{erreurclassique}
+
+\subsection{Bande de base et bande passante}
+
+Le signal produit par la source, éventuellement après codage de source
+mais avant modulation, occupe une certaine plage de fréquences autour
+de zéro. On l'appelle \emph{signal en bande de base}. Un signal audio
+vocal tient dans quelques kilohertz ; un signal audio haute fidélité,
+dans une vingtaine de kilohertz ; un signal vidéo analogique, dans
+quelques mégahertz.
+
+La \motcle{bande passante} d'un signal est l'intervalle de fréquences
+qu'il occupe. Pour un signal en bande de base, cet intervalle s'étend
+de zéro à une certaine fréquence maximale. Pour un signal modulé, il
+s'étend autour de la porteuse, avec une largeur qui dépend du type de
+modulation. L'équation de Carson, au chapitre~\ref{ch:t1-fm}, donnera
+la largeur occupée par une modulation de fréquence ; les spectres de
+l'AM, présentés au chapitre~\ref{ch:t1-am-blu}, montreront les bandes
+occupées par cette famille de modulations.
+
+La bande passante est exprimée en hertz. Elle est l'une des ressources
+les plus rares dans un système radio, parce que le spectre radio
+lui-même est une ressource rare : des services, des bandes, des usages
+y sont alloués par les organismes de régulation, et l'encombrement
+actuel des bandes utiles est l'une des raisons de la course à la 5G et
+à la 6G.
+
+\begin{definition}{Bande de base et bande passante}
+La \motcle{bande de base} est la plage de fréquences du message avant
+modulation. La \motcle{bande passante} d'un signal est l'intervalle de
+fréquences qu'il occupe. La \motcle{bande de bruit équivalente} d'un
+filtre, notion voisine, sera définie au chapitre~\ref{ch:t1-unites}.
+\end{definition}
+
+\subsection{Canal}
+
+Le mot \motcle{canal} est utilisé dans deux sens qu'il faut distinguer.
+
+Au sens \emph{fréquentiel}, un canal est une plage de fréquences allouée
+à un usage particulier. On parle d'un « canal de télévision », d'un
+« canal Wi-Fi », d'un « canal radioamateur ». La largeur d'un canal est
+une contrainte réglementaire.
+
+Au sens \emph{physique}, un canal est le milieu de propagation réel. Il
+se caractérise par son atténuation, son bruit, sa dispersion, ses
+multi-trajets. C'est le canal de Shannon, celui qui impose la limite
+fondamentale au débit. Le chapitre~\ref{ch:t1-canal} développera en
+détail cette notion.
+
+La distinction est rarement source d'erreur dans un texte donné, où le
+contexte lève l'ambiguïté, mais elle mérite d'être gardée en tête.
+
+\subsection{Décibels}
+
+Les grandeurs radio couvrent des plages énormes : la puissance émise
+d'une station de radiodiffusion est de l'ordre du kilowatt, la
+puissance captée par le récepteur est de l'ordre du microwatt ou du
+picowatt. Exprimer ces écarts en valeurs linéaires produit des nombres
+difficiles à manipuler. Les décibels résolvent ce problème en passant
+au logarithme.
+
+\begin{definition}{Décibel}
+Le décibel est une unité logarithmique de rapport. Pour deux puissances
+$P_1$ et $P_2$, le rapport en décibels vaut
+\[
+10 \log_{10}\!\left(\frac{P_1}{P_2}\right).
+\]
+\end{definition}
+
+Le décibel seul est un rapport ; il n'a pas de sens absolu. Pour obtenir
+une puissance absolue, on le réfère à une valeur connue : le dBm
+(rapport à 1~mW) et le dBW (rapport à 1~W) sont les deux unités les
+plus courantes en radio. Le dBc, rapport à la puissance de la porteuse,
+sert dans les analyses de linéarité. Le chapitre~\ref{ch:t1-unites}
+reprendra la définition précise de chacune de ces variantes.
+
+L'usage des décibels offre trois avantages pratiques. D'abord, les
+multiplications deviennent des additions : un gain de 20~dB suivi d'un
+gain de 15~dB donne un gain total de 35~dB, sans aucune multiplication.
+Ensuite, les grandeurs couvrent une plage raisonnable : une puissance
+de récepteur typique se situe autour de $-100$~dBm, une puissance
+d'émetteur mobile autour de $+33$~dBm. Enfin, la plupart des chiffres
+clés du domaine sont mémorisés dans cette échelle (facteur de bruit en
+dB, gain d'antenne en dBi, \sigle{ROS} sous forme de décibels de
+pertes).
+
+\begin{erreurclassique}
+Il est facile d'oublier que 3~dB correspond à un facteur 2 en
+puissance, mais seulement à un facteur $\sqrt{2} \approx 1{,}414$ en
+tension ou en champ électrique. Confondre puissance et amplitude dans
+les calculs en dB est une source régulière d'erreurs. La formule
+linéaire à utiliser pour une puissance est $10 \log_{10}$ ; pour une
+tension ou un champ, c'est $20 \log_{10}$.
+\end{erreurclassique}
+
+\subsection{Antenne, gain, impédance, adaptation}
+
+L'\motcle{antenne} est le composant qui convertit un courant électrique
+en onde électromagnétique rayonnée, ou réciproquement. Elle est décrite
+par plusieurs grandeurs dont la définition précise est renvoyée au
+chapitre~\ref{ch:t1-antennes}, mais dont il est utile d'avoir une
+première intuition.
+
+Le \motcle{gain d'antenne} compare la puissance rayonnée par l'antenne
+dans une direction donnée à celle que rayonnerait une antenne isotrope
+idéale. Il est exprimé en dBi. Une antenne isotrope (théorique) a un
+gain de 0~dBi. Un dipôle demi-onde atteint 2,15~dBi. Une antenne
+Yagi-Uda de 3~éléments monte à 7--8~dBi. Une antenne parabolique peut
+dépasser 30~dBi.
+
+L'\motcle{impédance d'antenne} est la résistance électrique que
+présente l'antenne vue de ses bornes d'alimentation. Elle dépend de la
+fréquence et de la géométrie. Un dipôle demi-onde isolé a une impédance
+proche de 73~ohms résistifs ; les antennes commerciales sont
+généralement conçues pour présenter 50~ohms, qui est l'impédance
+standard des systèmes RF.
+
+L'\motcle{adaptation d'impédance} désigne le fait qu'une antenne
+présente bien l'impédance attendue par le récepteur ou l'émetteur. Une
+mauvaise adaptation réfléchit une partie du signal vers la source et
+réduit le transfert de puissance. Elle est quantifiée par le
+\motcle{rapport d'ondes stationnaires} (\sigle{ROS}, ou VSWR en
+anglais), grandeur sans unité supérieure à 1 en pratique. Un ROS de 1
+indique une adaptation parfaite ; un ROS de 2 signale une réflexion de
+11~\% de la puissance environ ; un ROS supérieur à 3 est le signe d'un
+problème à corriger.
+
+Ces notions seront approfondies au chapitre~\ref{ch:t1-filtres} pour la
+partie ligne et adaptation, et au chapitre~\ref{ch:t1-antennes} pour la
+partie rayonnement et diagramme.
+
+\subsection{Sensibilité, sélectivité, dynamique}
+
+Trois grandeurs de performance caractérisent un récepteur du point de
+vue de l'utilisateur. Le chapitre~\ref{ch:t1-unites} et le
+chapitre~\ref{ch:t1-bruit} en donneront les définitions
+quantitatives ; on se contente ici de leur sens intuitif.
+
+La \motcle{sensibilité} est la puissance minimale de signal que le
+récepteur peut encore démoduler proprement. Un bon récepteur capte des
+signaux faibles. La sensibilité est limitée par le bruit thermique et
+par le facteur de bruit du récepteur.
+
+La \motcle{sélectivité} est la capacité du récepteur à rejeter les
+signaux voisins en fréquence. Un bon récepteur est sélectif : il isole
+la station désirée sans être pollué par les stations adjacentes. La
+sélectivité dépend essentiellement des filtres de l'étage FI dans un
+superhétérodyne, et du traitement numérique dans un SDR.
+
+La \motcle{dynamique} est l'écart, en dB, entre le signal le plus
+faible que le récepteur peut traiter et le signal le plus fort qu'il
+peut recevoir avant de saturer ou de produire des distorsions. Un bon
+récepteur a une large dynamique : il reste utilisable même en présence
+d'une station voisine très forte.
+
+Ces trois grandeurs sont liées et ne sont pas indépendantes : améliorer
+l'une peut détériorer les autres. Le chapitre~\ref{ch:t1-bruit}
+expliquera les compromis.
+
+\section{Filaire et sans fil : ce qui change vraiment}
+\label{sec:t1-filaire-sans-fil}
+
+La radio est la transmission sans fil par excellence. Mais la
+transmission filaire (câble coaxial, fibre optique, ligne bifilaire,
+paire torsadée) peut servir la même finalité : transporter un message
+d'un point à un autre. Qu'est-ce qui distingue réellement les deux
+approches ? La réponse est plus subtile qu'il n'y paraît.
+
+\subsection{Le canal est imposé}
+
+La première différence est que le canal radio n'est pas choisi : c'est
+l'espace physique, dans l'état où il se trouve, à l'instant de la
+transmission. Un câble coaxial, lui, est un canal conçu : sa longueur,
+ses pertes, sa diaphonie sont maîtrisés à la fabrication. Un câble ne
+change pas spontanément de caractéristiques entre midi et minuit ; un
+canal radio oui. La propagation ionosphérique dans les bandes HF, qui
+permet aux radioamateurs de travailler l'Australie depuis Paris en fin
+d'après-midi, s'évanouit après le coucher du soleil. La propagation par
+visée directe dans les bandes VHF et UHF subit le \anglais{fading}
+multi-trajets qui dépend de la position de l'utilisateur à quelques
+centimètres près.
+
+Cette variabilité du canal radio est la raison pour laquelle un livre
+de radio consacre beaucoup de pages au bruit, au \anglais{fading}, au
+Doppler, aux multi-trajets. Un livre sur les réseaux filaires peut
+passer plus vite sur ces questions parce que le canal, dans ce cas,
+est beaucoup plus stable.
+
+\subsection{Le canal est partagé}
+
+La deuxième différence est que le canal radio est \emph{partagé}.
+Toutes les émissions qui utilisent la même bande de fréquence, dans la
+même zone géographique, au même moment, interagissent. Elles
+interfèrent, se brouillent, se cannibalisent. Cette contrainte impose
+le partage du spectre par allocation de bandes, par régulation
+d'émission, par codes d'étalement pour certains systèmes. En regard, un
+câble est dédié : on y met ce que l'on veut, personne d'autre ne lit ni
+n'émet dans ce câble.
+
+Le partage explique aussi pourquoi la régulation radio est si stricte :
+sans coordination internationale, les bandes se chevauchent et les
+services s'effondrent. L'Union internationale des télécommunications
+(UIT) a précisément cette fonction depuis 1865 pour le télégraphe,
+depuis 1906 pour la radio. En France, l'Agence nationale des fréquences
+(ANFR) et l'Autorité de régulation des communications électroniques et
+des postes (ARCEP) partagent les responsabilités selon les services. Le
+tome~2 y reviendra en détail.
+
+\subsection{Le canal ne transmet pas à l'infini}
+
+La troisième différence est la portée. Un câble porte un signal sans
+limite pratique si l'on y ajoute des répéteurs. Une fibre optique fait
+du Paris--New~York sans être visible depuis la plage. Un signal radio,
+lui, est soumis à la règle de Friis : la puissance reçue décroît comme
+le carré de la distance en espace libre, et plus rapidement encore dans
+les conditions réelles de propagation. Cette loi d'atténuation inflige
+une pénalité d'emblée, que tout le reste du système doit compenser par
+du gain d'antenne, de la puissance d'émission ou des récepteurs à
+faible bruit.
+
+La radio peut néanmoins dépasser le câble pour certains usages, parce
+qu'elle n'exige pas d'infrastructure fixe. Une station radio mobile, un
+véhicule, un satellite, un drone, un objet portatif : aucun câble ne
+suit leur déplacement. Cette liberté géographique est l'avantage
+fondamental que la radio offre sur le fil.
+
+\begin{comparaison}
+\begin{tabular}{p{4.5cm}p{5.5cm}p{2.8cm}}
+\toprule
+\textbf{Aspect} & \textbf{Radio} & \textbf{Câble} \\
+\midrule
+Canal & imposé, variable, partagé & conçu, stable, dédié \\
+Portée & limitée par Friis et par le bruit & quasi illimitée avec répéteurs \\
+Mobilité & totale (sous réserve de couverture) & nulle ou très limitée \\
+Débit brut & limité par la bande allouée & quasi illimité (fibre) \\
+Coût d'infrastructure & antennes, émetteurs & câbles, conduits, répéteurs \\
+Coordination & régulation forte (UIT, ANFR) & interne à l'opérateur \\
+Sécurité & écoutable à distance & isolé physiquement \\
+Latence & variable (propagation sat. $\approx$ 240~ms) & stable (fibre terrestre $\approx$ qq ms) \\
+Pénétration & atténuation forte des murs & aucune par l'extérieur \\
+\bottomrule
+\end{tabular}
+\end{comparaison}
+
+On peut résumer ces différences en une formule brève : le câble
+transporte de l'information dans un canal maîtrisé, la radio transporte
+de l'information dans un canal qui se moque d'elle. Toute l'histoire
+des architectures radio est celle d'une négociation avec ce canal
+indifférent.
+
+\subsection{Combinaisons filaire / radio}
+
+Une chaîne de télécommunications moderne combine en général les deux
+approches. Un appel mobile émis depuis un téléphone est sans fil entre
+le combiné et la station de base, puis filaire (fibre ou paire de
+cuivre) jusqu'au réseau c\oe{}ur, puis sans fil à nouveau entre la
+station de base du correspondant et son téléphone. La radio prend en
+charge le « dernier tronçon », la partie impossible à câbler ; le
+filaire prend le reste. Cette répartition optimise le coût : la
+ressource rare (le spectre radio) est utilisée seulement quand elle est
+nécessaire, la ressource abondante (fibre) prend le relais.
+
+\section{Grandes familles d'applications radio}
+\label{sec:t1-familles-applications}
+
+Les applications radio actuelles sont si nombreuses qu'on en oublie la
+diversité. Les regrouper en grandes familles aide à situer les enjeux
+techniques. Six familles se distinguent par leur finalité, et chacune
+impose des choix d'architecture et de modulation différents.
+
+\subsection{La diffusion}
+
+La diffusion vise à atteindre le plus grand nombre possible de
+récepteurs depuis un émetteur unique. La radiodiffusion AM, FM, DAB+,
+la télévision analogique puis la TNT sont les exemples historiques. Le
+signal est produit centralement, modulé, émis par une antenne
+puissante, et reçu par des millions de récepteurs hétérogènes.
+
+Le cahier des charges de la diffusion est particulier : les récepteurs
+ne peuvent pas se plaindre, ils n'ont pas de canal de retour. La
+modulation doit être robuste, la chaîne doit tolérer une grande
+variabilité des récepteurs, la couverture doit être planifiée avec des
+marges confortables. La puissance d'émission se mesure en kilowatts.
+L'émetteur FM de la Tour~Eiffel pour France~Inter, pour ne prendre
+qu'un exemple, rayonne de l'ordre de 200~kW.
+
+Les normes de diffusion modernes (DAB+, DVB-T2) ajoutent une dimension
+numérique et un codage correcteur d'erreurs permettant de robustifier
+la réception au prix d'une complexité accrue du récepteur. Elles
+marquent la transition vers la radiodiffusion numérique, qui sera
+traitée au tome~2.
+
+\subsection{Les communications bidirectionnelles}
+
+Les communications bidirectionnelles relient deux ou plusieurs
+interlocuteurs capables de se répondre. La téléphonie mobile, le
+radiotéléphone, la radio maritime, l'aviation, les liaisons
+radioamateurs, les \anglais{walkie-talkie} en font partie. Le canal de
+retour change tout : il permet l'allocation dynamique des ressources,
+la retransmission d'une trame perdue, la négociation de débit.
+
+Cette famille couvre des échelles énormes, depuis le VHF avion court
+(25~kHz d'espacement de canaux, quelques watts) jusqu'au 5G mobile
+(bandes moyennes autour de 3,5~GHz, plusieurs dizaines de mégahertz par
+utilisateur et des centaines de mégahertz par cellule en agrégation).
+
+Les radioamateurs occupent plusieurs bandes réservées entre 1,8~MHz et
+plus de 10~GHz, en HF, VHF, UHF et au-delà. Leurs modes d'exploitation
+(BLU, CW, FM étroite, modes numériques) diffèrent selon la bande et les
+conditions de propagation. Les pratiques radioamateur sont un vivier
+d'expérimentation technique que ce livre revisite régulièrement, en
+particulier dans les annexes~C et~D.
+
+\subsection{La localisation}
+
+Les systèmes de localisation exploitent la radio pour déterminer la
+position, la vitesse ou la trajectoire d'un objet. Le \sigle{GNSS}
+(GPS, Galileo, GLONASS, BeiDou) en est l'exemple le plus diffus.
+D'autres systèmes servent en aviation (DME, ILS, VOR), en marine
+(Loran-C, AIS), en opérations de secours (balises de détresse 406~MHz).
+
+La localisation impose à la chaîne radio un cahier des charges très
+spécifique : les récepteurs doivent être capables de détecter des
+signaux très faibles, souvent sous le plancher de bruit thermique
+apparent grâce aux techniques d'étalement de spectre. Les tempos
+doivent être mesurés avec une précision de l'ordre de la nanoseconde,
+ce qui impose des oscillateurs très stables. Le chapitre sur le GNSS
+du tome~2 y reviendra.
+
+\subsection{La détection}
+
+Le radar est l'exemple majeur de la radio utilisée pour détecter sans
+communiquer. Un émetteur illumine une scène, les échos reviennent, le
+récepteur en déduit la distance, la vitesse, la signature des cibles.
+Les radars civils (météo, aviation, automobile) et militaires
+exploitent la même idée avec des résolutions et des bandes différentes.
+
+Les radars météo émettent en bande~S (2--4~GHz) pour capter les
+précipitations. Les radars de surveillance aérienne utilisent la
+bande~L (1--2~GHz) pour leur longue portée et la bande~S pour la
+surveillance secondaire. Les radars automobile modernes travaillent en
+bande~W autour de 77~GHz avec des signaux FMCW et des antennes à
+formation de faisceaux.
+
+Cette famille n'appartient pas \emph{stricto sensu} aux
+télécommunications mais elle utilise la même physique et les mêmes
+composants. Le tome~2 lui consacrera un chapitre.
+
+\subsection{La télémesure et la télécommande}
+
+La télémesure est la transmission de mesures depuis un point reculé
+vers une station de collecte : relevé de compteurs, capteurs
+industriels, données météo, données de vaisseaux spatiaux. Elle impose
+souvent une consommation très basse du côté de l'émetteur (capteur
+autonome sur pile) et une robustesse élevée. Les réseaux IoT longue
+portée (LoRa, Sigfox, NB-IoT) répondent à cette famille.
+
+La télécommande, inverse de la télémesure, transmet un ordre vers un
+dispositif distant. Télécommandes domestiques, ouverture de portails,
+contrôle de drones, commandes industrielles sans fil entrent dans cette
+catégorie. Certaines exigent une latence très faible (drones de course,
+commandes industrielles critiques), d'autres acceptent des latences
+importantes (ouverture de portail).
+
+\subsection{Les liaisons point à point}
+
+Les liaisons point à point relient deux sites fixes par faisceau
+hertzien. Opérateurs téléphoniques, liaisons satellites, opérateurs
+industriels les utilisent. Les antennes sont très directives, les
+puissances modestes, la planification de liaison est soigneuse. Le
+tome~2 y reviendra au chapitre~\ref{ch:t2-sat-gnss}.
+
+Les faisceaux terrestres en bandes 6 à 38~GHz relient les sites de
+base des réseaux mobiles, les centres de données, les sites
+télévisuels. Leur planification doit tenir compte de la visée directe,
+du relief, de l'atténuation par la pluie. Les liaisons satellites, en
+particulier les nouvelles constellations en orbite basse, combinent les
+défis de la mobilité angulaire rapide et de la sensibilité extrême.
+
+\begin{comparaison}
+Les six familles n'imposent pas les mêmes contraintes. La diffusion
+exige la robustesse et la couverture large ; les communications
+bidirectionnelles exigent la réactivité et la gestion de ressources ;
+la localisation exige la précision et la sensibilité ; la détection
+exige la résolution temporelle ; la télémesure exige la consommation ;
+la liaison point à point exige la directivité et la disponibilité. Une
+architecture radio réussie est toujours la réponse concrète à une ou
+plusieurs de ces contraintes dominantes.
+\end{comparaison}
+
+\subsection{Quelques ordres de grandeur transverses}
+
+Pour donner au lecteur une référence rapide, quelques ordres de
+grandeur typiques pour chaque famille.
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+\textbf{Famille} & \textbf{Bande} & \textbf{Puiss. émise} & \textbf{Portée} \\
+\midrule
+Diffusion AM & 530--1700~kHz & 100~kW--1~MW & 100~km (jour), 1000~km (nuit) \\
+Diffusion FM & 88--108~MHz & 1--200~kW & 30--100~km \\
+TV TNT & 470--790~MHz & 1--100~kW & 50~km \\
+Mobile 4G & 800~MHz, 2,1~GHz, 2,6~GHz & 0,25--2~W & 1--30~km \\
+Wi-Fi 2,4~GHz & 2,4~GHz & 100~mW & 30~m (indoor) \\
+Wi-Fi 5~GHz & 5,2--5,8~GHz & 100~mW--1~W & 20~m (indoor) \\
+Bluetooth LE & 2,4~GHz & 1--10~mW & 10--100~m \\
+LoRa EU & 868~MHz & 14~dBm (25~mW) & 2--15~km \\
+GPS L1 & 1,575~GHz & 50~W (satellite) & orbitale \\
+Radioam. HF & 1,8--30~MHz & 100~W typique & mondiale (ionosphérique) \\
+Radioam. VHF & 144--146~MHz & 5--50~W & 30--200~km \\
+Faisceau hertzien & 6--38~GHz & 1~W typique & 10--50~km (directive) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Ces ordres de grandeur sont approximatifs mais donnent au lecteur des
+points d'ancrage. On retrouvera beaucoup de ces valeurs dans les
+chapitres dédiés.
+
+\section{Bref aperçu historique}
+\label{sec:t1-apercu-historique}
+
+Les choix techniques qu'on rencontrera dans la suite ne sont pas tombés
+du ciel. Ils ont une histoire. Il n'est pas nécessaire d'être un
+historien de la radio pour comprendre une boucle à verrouillage de
+phase, mais il est utile de savoir pourquoi le superhétérodyne existe,
+pourquoi la radiodiffusion FM s'est imposée, pourquoi la radio
+logicielle a bouleversé la conception ces trente dernières années. La
+partie historique complète figure en annexe~F. Les étapes suivantes
+suffisent à poser les repères pour la suite du tome.
+
+\subsection{Les fondements (1865--1900)}
+
+James Clerk Maxwell unifie l'électromagnétisme en 1865 en publiant
+\emph{A Dynamical Theory of the Electromagnetic Field}. Ses équations
+prédisent l'existence des ondes électromagnétiques. Heinrich Hertz les
+met en évidence expérimentalement en 1887--1888 avec un émetteur à
+étincelles et un résonateur simple. À cette date, la radio n'est pas
+encore une technique de transmission, seulement une curiosité de
+laboratoire.
+
+Guglielmo Marconi franchit le pas vers l'usage. En 1895 il réalise une
+transmission radio de quelques centaines de mètres, en 1901 une
+transmission transatlantique entre la Cornouailles et Terre-Neuve. Le
+mode utilisé est le morse, modulation d'amplitude la plus simple qui
+soit : la porteuse est présente ou absente.
+
+\begin{historique}
+L'expérience transatlantique de Marconi, en décembre~1901, a fait
+l'objet de controverses savantes : à l'époque, on ne savait pas que
+l'ionosphère permettait aux ondes décamétriques de faire des bonds. Les
+spécialistes pensaient la portée limitée par la courbure terrestre. La
+réussite de Marconi, expérimentale avant d'être théorique, a forcé la
+communauté à chercher pourquoi. Les travaux de Heaviside et Kennelly,
+qui postulent l'existence d'une couche ionisée réflectrice, datent de
+1902.
+\end{historique}
+
+\subsection{La radio triomphante (1900--1940)}
+
+L'invention de la lampe triode par Lee~de~Forest en 1906 change la
+radio. Elle permet enfin l'amplification et donc la détection de
+signaux faibles. La radiodiffusion grand public démarre dans les
+années~1920. Les récepteurs TRF (\anglais{Tuned Radio Frequency}) de
+l'époque sont des chaînes à plusieurs étages d'amplification sélective
+accordés ensemble.
+
+L'architecture superhétérodyne, inventée par Edwin~Armstrong en 1918,
+va dominer pour les cinquante années suivantes. Elle repose sur un
+principe tout simple : ramener le signal utile, quelle que soit sa
+fréquence d'origine, à une fréquence intermédiaire fixe à laquelle on
+sait faire de bons filtres. Le chapitre~\ref{ch:t1-superhet} lui est
+consacré en détail.
+
+La modulation de fréquence, inventée par le même Armstrong dans les
+années~1930, apporte une immunité au bruit très supérieure à celle de
+l'AM. Elle s'impose dans la radiodiffusion de haute qualité après la
+guerre, dans les communications aéronautiques en VHF, dans les liaisons
+professionnelles. Elle domine toujours certains usages aujourd'hui.
+
+\begin{historique}
+Edwin~Armstrong (1890--1954) est l'un des grands inventeurs de la
+radio. On lui doit trois inventions majeures : le récepteur régénératif
+(1912), le superhétérodyne (1918), la modulation de fréquence large
+bande (années~1930). Son histoire personnelle est tragique : après des
+procès longs et épuisants avec RCA sur les brevets FM, il se suicide en
+1954. Les récepteurs radio du \textsc{xx}\textsuperscript{e}~siècle
+doivent l'essentiel de leur architecture à ses inventions.
+\end{historique}
+
+\subsection{L'électronisation et les semi-conducteurs (1945--1980)}
+
+Le transistor, inventé en 1947, rend les récepteurs portables
+économiques. Les montages à tubes cèdent la place aux montages à
+transistors discrets, puis aux circuits intégrés. La régulation
+automatique de gain (\sigle{AGC}), les boucles à verrouillage de phase
+(\sigle{PLL}), la synthèse de fréquence par PLL viennent peu à peu
+transformer la conception.
+
+La télévision analogique, l'aviation, le satellite (Telstar, 1962),
+l'exploration spatiale (stations lointaines du \emph{Deep Space
+Network}) diversifient les applications de la radio.
+
+La téléphonie mobile cellulaire apparaît avec le standard AMPS aux
+États-Unis (1983) puis le GSM en Europe (1991). Le GSM, par son succès
+mondial, marque le tournant : pour la première fois, un système radio
+numérique s'impose massivement au grand public. Il ouvre la voie à
+l'explosion des télécommunications mobiles numériques.
+
+\subsection{La numérisation et la radio logicielle (1980--aujourd'hui)}
+
+À partir des années~1980, les convertisseurs analogique-numérique
+deviennent assez rapides et résolus pour être placés après l'étage de
+fréquence intermédiaire, puis en bande de base. Le traitement numérique
+du signal (DSP) remplace progressivement les montages analogiques pour
+la démodulation, le filtrage sélectif, la correction d'erreurs. La
+radio logicielle (\sigle{SDR}), théorisée par Joseph~Mitola dans les
+années~1990, marque un changement qualitatif : la chaîne de réception
+devient un ensemble de fonctions logicielles que l'on recompile, plutôt
+qu'un ensemble de circuits que l'on remplace.
+
+Le tome~2 partira de là, au moment exact où les convertisseurs cessent
+d'être des périphériques modestes pour devenir le centre de gravité des
+architectures radio contemporaines.
+
+\begin{historique}
+Il faut garder à l'esprit que les architectures du tome~1 ne sont pas
+obsolètes. Un récepteur radioamateur HF haut de gamme de 2025 reste
+souvent un superhétérodyne. Un émetteur de radiodiffusion AM en onde
+moyenne utilisé en 2026 utilise les mêmes principes qu'en 1930, avec
+des composants modernes. L'histoire éclaire les choix sans les
+démoder.
+\end{historique}
+
+\subsection{L'impact sur la conception contemporaine}
+
+La conception d'une chaîne radio moderne est le fruit de ces quatre
+époques superposées. Le \emph{front-end} analogique --- antenne, LNA,
+filtre, mélangeur, oscillateur local --- prolonge l'héritage des
+années~1950. La partie FI et le filtrage sélectif prolongent le travail
+sur les filtres à quartz et céramique des années~1960--70. L'étage de
+numérisation par convertisseur rapide reprend les avancées des
+années~1990. Le traitement numérique, les algorithmes de démodulation
+et de correction d'erreurs sont contemporains, et évoluent à chaque
+génération de processeurs.
+
+Cette stratification explique que les livres techniques de radio ne
+peuvent pas réduire leur sujet à la dernière technologie : un ingénieur
+contemporain doit comprendre les quatre strates pour concevoir un
+système qui marche.
+
+\section{Exemple filé : un récepteur AM de radiodiffusion}
+\label{sec:t1-exemple-am}
+
+Pour rendre tout ce qui précède concret, suivons le trajet d'un signal
+à travers un récepteur AM de radiodiffusion, de type superhétérodyne.
+Ce cas d'école permet de mettre en place le vocabulaire et de préparer
+la lecture des architectures. L'analyse réelle du superhétérodyne, avec
+ses pièges et ses choix, figure au chapitre~\ref{ch:t1-superhet}.
+
+\subsection{La source et l'émetteur}
+
+Une station AM en onde moyenne, par exemple RTL sur 234~kHz (grandes
+ondes) ou une station locale AM sur 1000~kHz, produit en studio un
+signal audio monophonique, limité à quelques kilohertz. Ce signal, qui
+est le message au sens défini plus haut, est appliqué à un modulateur.
+Le modulateur fait varier l'amplitude d'une porteuse sinusoïdale à la
+fréquence d'émission autour d'une valeur nominale. Le taux de
+modulation typique est de 60 à 80~\%, réglé pour exploiter la dynamique
+du modulateur sans surmoduler.
+
+Le signal modulé est amplifié à la puissance d'émission, qui peut
+atteindre le mégawatt pour les grandes ondes, et envoyé dans une
+antenne d'émission adaptée. L'antenne AM est typiquement un mât
+verticalisé, de hauteur proche du quart d'onde, capable de rayonner une
+onde polarisée verticalement dans le plan du sol. À 1000~kHz, le quart
+d'onde mesure 75~m : c'est l'ordre de grandeur des mâts rayonnants des
+émetteurs AM.
+
+\subsection{La propagation}
+
+L'onde rayonnée se propage principalement par onde de sol pour les
+bandes AM. Elle suit la courbure de la Terre, pénètre dans les
+terrains humides avec moins d'atténuation que dans les terrains secs,
+et peut atteindre plusieurs centaines de kilomètres en moyenne onde. La
+nuit, la couche~D de l'ionosphère disparaît et l'onde peut également
+se propager par réflexions ionosphériques, ce qui accroît
+considérablement la portée. Cette variation jour / nuit est typique des
+bandes AM.
+
+Le chapitre~\ref{ch:t1-em} a développé la physique de cette
+propagation. Pour l'instant, on retient seulement que le signal arrive
+à l'antenne de réception avec une puissance énormément réduite par
+rapport à son niveau à l'émission.
+
+\subsection{L'antenne de réception et le \emph{front-end}}
+
+L'antenne de réception est souvent un cadre ferrite dans les récepteurs
+portatifs, ou un simple fil dans les installations fixes. Elle capte
+une tension proportionnelle au champ électrique, ou magnétique pour un
+cadre. Cette tension, de l'ordre du microvolt à quelques millivolts
+selon la proximité de l'émetteur, entre dans le récepteur par un filtre
+d'antenne qui rejette les bandes voisines.
+
+Un amplificateur RF à faible bruit élève le signal. Un mélangeur le
+descend à la fréquence intermédiaire standard de la radiodiffusion AM,
+455~kHz. Cette fréquence est un compromis historique : assez basse pour
+que l'on sache y construire d'excellents filtres à cristal ou à
+céramique, assez haute pour que la réjection de la fréquence image soit
+facile à assurer par le filtre d'antenne. L'oscillateur local est
+choisi en conséquence. Si l'on écoute la station sur 1000~kHz, l'OL
+émettra soit à 545~kHz ($1000 - 455$), soit à 1455~kHz ($1000 + 455$),
+selon le choix d'architecture. Le chapitre~\ref{ch:t1-superhet}
+expliquera pourquoi la deuxième option est presque universellement
+retenue.
+
+\subsection{L'étage FI, la détection et l'audio}
+
+À la sortie du mélangeur, le signal se trouve autour de 455~kHz. Il est
+filtré par un filtre céramique à bande étroite (typiquement 6 à
+9~kHz, adapté à l'occupation spectrale d'une station AM), puis amplifié
+par un ou plusieurs étages FI à gain élevé et contrôlé par l'\sigle{AGC}.
+À la sortie de la dernière amplification FI, le signal est
+suffisamment important pour que la détection soit possible.
+
+La détection est assurée par une simple diode suivie d'un circuit RC.
+La diode laisse passer les alternances positives, le condensateur lisse
+la tension obtenue. Le résultat est une tension lentement variable, qui
+reproduit l'enveloppe du signal AM --- c'est-à-dire le message audio
+d'origine. Cette tension passe par un filtre passe-bas qui élimine les
+résidus de la porteuse, puis par un amplificateur audio qui la porte
+au niveau du haut-parleur.
+
+La boucle \sigle{AGC} est un circuit de rétroaction qui mesure
+l'amplitude du signal en FI et ajuste le gain des étages FI pour que la
+sortie reste dans une plage utilisable. C'est elle qui évite que la
+voix ne s'évanouisse quand la station faiblit et ne sature quand elle
+renforce.
+
+\subsection{Bilan quantitatif du trajet}
+
+Pour fixer les ordres de grandeur, reprenons le trajet avec des
+chiffres plausibles pour une réception d'une station AM de 100~kW
+(ouvertement haute, $+80$~dBm) à 50~km de distance.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+\textbf{Étape} & \textbf{Valeur} \\
+\midrule
+Puissance émetteur & $+80$~dBm (100~kW) \\
+Pertes propagation (onde de sol, 50~km, 1000~kHz) & $\approx 100$~dB \\
+Gain antenne réception (cadre ferrite, $-15$~dBi) & $-15$~dBi \\
+Pertes câble (nul pour ferrite intégré) & 0~dB \\
+\midrule
+Puissance en entrée du récepteur & $\approx -35$~dBm ($\approx 0{,}3\,\mu$W) \\
+\midrule
+Gain LNA + mélangeur + FI & $+90$~dB \\
+Niveau après amplification FI & $+55$~dBm (saturation !) \\
+\midrule
+AGC compensation & $-60$~dB dynamique \\
+Niveau effectif après AGC & $\approx -5$~dBm (raisonnable) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Deux enseignements. D'abord, la puissance captée ($-35$~dBm, soit
+$0{,}3\,\mu$W) est plus forte que ce qu'on pourrait intuitivement
+imaginer pour une station forte à distance modérée : les ondes
+moyennes se propagent bien par onde de sol. Ensuite, l'AGC doit couvrir
+une large dynamique pour s'adapter aux stations proches et aux
+stations lointaines : un récepteur ordinaire possède 60 à 80~dB de
+dynamique AGC.
+
+\subsection{Ce que cet exemple a montré}
+
+Cet exemple parcourt la chaîne complète de la
+figure~\ref{fig:t1-chaine-complete} sans présupposer de théorie
+sophistiquée. Il introduit plusieurs termes qui reviendront partout
+dans la suite : porteuse, modulation, bande latérale (implicite),
+fréquence intermédiaire, filtre FI, mélangeur, oscillateur local,
+détection d'enveloppe, AGC.
+
+Il appelle aussi plusieurs questions que le livre traitera en détail.
+Pourquoi 455~kHz comme FI pour l'AM~? Pourquoi un filtre à 6 ou
+9~kHz~? Pourquoi un détecteur d'enveloppe et non un détecteur
+synchrone, qui serait pourtant plus performant~? Pourquoi la
+propagation change radicalement entre le jour et la nuit en ondes
+moyennes~? Autant de questions qui trouvent leur réponse dans les
+chapitres à venir.
+
+\subsection{Variante : un récepteur FM broadcast}
+
+Un récepteur FM grand public diffère de l'AM sur plusieurs points,
+qu'il est utile d'esquisser ici pour préparer la lecture du
+chapitre~\ref{ch:t1-fm}.
+
+D'abord, la bande. Le broadcast FM grand public occupe 88--108~MHz,
+plusieurs décennies plus haut que l'AM onde moyenne. Les longueurs
+d'onde sont de l'ordre du mètre, et les antennes efficaces sont des
+fouets de quelques dizaines de centimètres, ou des dipôles filaires.
+
+Ensuite, la fréquence intermédiaire. Pour la FM broadcast, la FI
+standard est 10,7~MHz --- beaucoup plus haute que pour l'AM. Cette
+valeur résulte d'un compromis entre la réjection de l'image, plus
+délicate en VHF, et la largeur de bande requise (environ 200~kHz pour
+une porteuse FM broadcast).
+
+Ensuite, la démodulation. Le détecteur d'enveloppe ne suffit pas : la
+FM ne se lit pas sur l'enveloppe (qui est constante) mais sur les
+variations de fréquence instantanée. On utilise un discriminateur, un
+détecteur à quadrature ou une boucle à verrouillage de phase. Le
+chapitre~\ref{ch:t1-fm} y reviendra en détail.
+
+Enfin, la stéréophonie. Un signal FM broadcast stéréo utilise un
+multiplex sous-porteuse à 38~kHz, une technique de multiplexage qui
+sera abordée au chapitre~\ref{ch:t1-am-blu} en tant que DSB-SC
+appliqué à cette sous-porteuse.
+
+Cette variante montre que le squelette de la chaîne est le même, mais
+que chaque choix technologique (bande, modulation, FI) est le produit
+de compromis propres à son application.
+
+\section*{Conclusion}
+
+Ce premier chapitre a posé le périmètre du livre. Une transmission
+radio transporte de l'information à distance, par une onde
+électromagnétique qui traverse un canal non maîtrisé. Elle est toujours
+structurée comme une chaîne d'étages : source, codage de source,
+modulation, émission, canal, réception, démodulation, destination. Le
+vocabulaire de base --- signal, message, porteuse, bande de base,
+canal, décibels, antenne, sensibilité, sélectivité, dynamique --- a été
+posé avec ses pièges habituels (notamment la nécessité de toujours
+préciser à quoi un dB se réfère).
+
+La distinction avec la transmission filaire n'est pas seulement une
+distinction de support : c'est une distinction de canal. Le canal radio
+est imposé, variable et partagé ; c'est ce qui structure toute la
+discipline. Les six grandes familles d'applications --- diffusion,
+communications bidirectionnelles, localisation, détection,
+télémesure/télécommande, point à point --- imposent chacune des
+compromis différents, et les architectures radio sont le reflet de
+ces compromis.
+
+L'exemple filé du récepteur AM a fait circuler le lecteur dans une
+chaîne complète sans présupposer de théorie lourde. Il laisse plusieurs
+questions ouvertes : pourquoi un filtre FI de 455~kHz et non d'une
+autre fréquence~? Pourquoi un détecteur d'enveloppe et non un détecteur
+synchrone plus performant~? Pourquoi l'AM et non la FM pour la
+radiodiffusion longue portée~? Ces questions sont des promesses tenues
+dans les chapitres suivants. L'ébauche du récepteur FM broadcast a
+montré que la même chaîne accueille des choix technologiques très
+différents, adaptés à chaque famille d'usage.
+
+Une limite importante reste à souligner. Tout ce qui précède reste
+descriptif. Le livre va maintenant passer à des outils quantitatifs.
+Les sinusoïdes seront décrites comme des exponentielles complexes, les
+spectres par des transformées de Fourier, les signaux aléatoires par
+leur densité spectrale de puissance. Ce n'est pas un supplément : c'est
+la seule manière de parler précisément d'une chaîne radio. Le chapitre
+suivant fait ce passage.
+
+\begin{aretenir}
+\begin{itemize}
+  \item La radio transporte de l'information, pas de l'énergie. La
+    puissance rayonnée n'est qu'un support permettant à l'information
+    de surnager au-dessus du bruit.
+  \item Toute chaîne radio suit le même squelette : source, codage,
+    modulation, émission, canal, réception, démodulation, destination.
+    Les architectures ne sont que des variations sur ce squelette.
+  \item Un décibel sans référence n'a pas de sens. On utilise dB pour
+    les rapports, dBm pour une puissance absolue rapportée au
+    milliwatt, dBW pour le watt, dBc pour la porteuse.
+  \item Le canal radio est imposé, variable, partagé. Cette
+    caractéristique explique la plupart des spécificités de la radio
+    par rapport aux transmissions filaires.
+  \item Les applications se classent en six grandes familles aux
+    contraintes différentes : diffusion, bidirectionnel, localisation,
+    détection, télémesure / télécommande, point à point.
+  \item L'histoire de la radio se lit en quatre époques superposées
+    (fondements, radio triomphante, semi-conducteurs, numérisation).
+    Les architectures contemporaines combinent ces quatre strates.
+\end{itemize}
+\end{aretenir}
+
+\section*{Questions de réflexion}
+\begin{enumerate}
+  \item Une station de radiodiffusion FM de 10~kW émet depuis un
+    sommet. À 50~km de distance, un récepteur capte moins de
+    $10^{-6}$~W. Un transfert d'énergie conventionnel de cette
+    efficacité serait inacceptable. Pourquoi l'inefficacité énergétique
+    est-elle sans importance ici, et qu'est-ce qui remplace l'énergie
+    comme « grandeur conservée » entre émission et réception~?
+
+  \item Comparer, du point de vue de l'architecture, la diffusion et la
+    communication bidirectionnelle. Pourquoi la diffusion peut-elle se
+    contenter d'une modulation moins efficace en bande que la
+    téléphonie mobile~? Quel rôle joue le canal de retour~?
+
+  \item La fréquence intermédiaire de 455~kHz utilisée historiquement
+    pour la radiodiffusion AM n'est pas un nombre rond. Quel compromis
+    dicte son choix~? Quel critère la ferait remonter~? Quel critère
+    la ferait descendre~?
+
+  \item Un signal FM reçu avec un rapport signal sur bruit faible se
+    distingue d'un signal AM reçu avec un rapport signal sur bruit
+    faible par la nature même du bruit résiduel. Sans anticiper le
+    chapitre~\ref{ch:t1-fm}, quelle intuition peut-on avoir de cette
+    différence en songeant à la modulation manipulée dans chaque cas~?
+
+  \item La régulation radio (ANFR, UIT) repose sur l'allocation stricte
+    des bandes. Quel serait l'effet, sur une chaîne de réception
+    ordinaire, d'un déploiement non régulé d'émetteurs concurrents sur
+    la même fréquence dans la même zone~?
+
+  \item Un émetteur FM émet 10~kW et est capté avec une puissance
+    d'environ $-60$~dBm à l'antenne d'un récepteur domestique. Quelle
+    est l'atténuation totale du trajet en dB~? Quelle puissance utile
+    (en W) arrive au récepteur~?
+
+  \item Pour une porteuse sinusoïdale modulée en amplitude à 80~\%,
+    quelle fraction de la puissance totale émise est dans la porteuse
+    et quelle fraction dans les bandes latérales~? Le
+    chapitre~\ref{ch:t1-am-blu} donnera la réponse exacte ; essayez
+    d'en déduire qualitativement que la majeure partie de la puissance
+    ne porte pas d'information.
+
+  \item Un radioamateur en QRP (faible puissance, typiquement 5~W)
+    qualifie régulièrement des liaisons mondiales en bandes HF.
+    Comment est-ce possible avec 5~W alors que la diffusion FM grand
+    public utilise des centaines de kilowatts~? Donner au moins trois
+    facteurs différentiants.
+\end{enumerate}
+
+\section*{Ouverture}
+
+Le chapitre suivant passe des descriptions aux outils. Une chaîne radio
+ne s'analyse pas seulement par analogies et par schémas : il faut
+savoir exprimer un signal dans le domaine des fréquences, manipuler la
+transformée de Fourier, reconnaître un spectre d'amplitude, parler de
+convolution, comprendre ce qu'est une densité spectrale de puissance.
+Ces outils seront introduits au moment où un problème radio les
+réclame, de sorte qu'ils paraissent naturels plutôt qu'importés. Une
+fois en main, ils rendront possible tout ce qui suit : analyse d'une
+modulation, dimensionnement d'un filtre, estimation d'un rapport signal
+sur bruit.
+
+\printbibliography[heading=subbibliography]
